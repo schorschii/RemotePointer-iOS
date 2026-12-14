@@ -51,6 +51,11 @@ struct ConnectionTarget: Hashable {
     var address: String
     var port: UInt16
     var authCode: String
+    /// Demo session: the control screen works without connecting to a computer.
+    var isDemo = false
+
+    static let demo = ConnectionTarget(name: "Demo", address: "", port: Constants.controlPort,
+                                       authCode: "", isDemo: true)
 }
 
 /// Why a control session ended.

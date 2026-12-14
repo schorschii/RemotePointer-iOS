@@ -34,11 +34,14 @@ final class ControlSession: ObservableObject {
     func start() {
         guard !running else { return }
         running = true
-        connect()
+        // demo mode: no connection, all commands are dropped
+        if !target.isDemo {
+            connect()
 
-        // the server disconnects if no message was received within 5 seconds
-        pingTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
-            self?.send("PING")
+            // the server disconnects if no message was received within 5 seconds
+            pingTimer = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
+                self?.send("PING")
+            }
         }
 
         if motion.isGyroAvailable {
@@ -64,6 +67,7 @@ final class ControlSession: ObservableObject {
 
     func reconnect() {
         showReconnect = false
+        guard !target.isDemo else { return }
         connect()
     }
 

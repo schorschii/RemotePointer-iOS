@@ -19,6 +19,11 @@ struct ConnectView: View {
     var body: some View {
         NavigationStack(path: $path) {
             content
+                .contentShape(Rectangle())
+                // hidden demo mode (e.g. for App Store review): tap the start screen 3 times
+                .simultaneousGesture(TapGesture(count: 3).onEnded {
+                    if path.isEmpty { path.append(.control(.demo)) }
+                })
                 .navigationTitle("app_name")
                 .toolbar {
                     ToolbarItem(placement: .navigationBarTrailing) {
